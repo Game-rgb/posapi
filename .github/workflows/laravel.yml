@@ -25,8 +25,14 @@ jobs:
           extensions: mbstring, sqlite3, pdo_sqlite
           coverage: none
 
+    
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist
+
+      - name: Prepare Laravel
+        run: |
+          cp .env.example .env
+          php artisan key:generate
 
       - name: Run Laravel tests
         run: php artisan test
